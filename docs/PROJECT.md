@@ -608,21 +608,21 @@ Pull from `main` before starting work each day: `git pull origin main`.
 
 | ID | Test | Steps | Expected Result | Result |
 |---|---|---|---|---|
-| TC01 | Valid login | Enter correct username/password | Redirect to dashboard | ☐ |
-| TC02 | Invalid login | Enter wrong password | Error message, stay on login | ☐ |
-| TC03 | Protected page | Open `admin/dashboard.php` without login | Redirect to login | ☐ |
-| TC04 | Add news | Fill form with title, body, image | News saved, shows on site | ☐ |
-| TC05 | Add news empty | Submit with empty title | Validation error | ☐ |
-| TC06 | Invalid image | Upload `.exe` or `.pdf` as image | Upload rejected | ☐ |
-| TC07 | Edit staff | Change staff title | Updated on Staff page | ☐ |
-| TC08 | Delete event | Delete an event | Removed from list and site | ☐ |
-| TC09 | Contact form | Submit valid message | Success message; appears in admin Messages | ☐ |
-| TC10 | Contact invalid email | Enter `abc` as email | Validation error | ☐ |
-| TC11 | SQL injection | Enter `' OR 1=1 --` in login | Login fails | ☐ |
-| TC12 | XSS | Submit `<script>alert(1)</script>` in contact form | Shown as text, no alert | ☐ |
-| TC13 | Mobile view | Open site at 375px width | Layout adapts, menu collapses | ☐ |
-| TC14 | Broken links | Click every nav link | All pages load, no 404 | ☐ |
-| TC15 | Logout | Click logout, press Back | Cannot access admin pages | ☐ |
+| TC01 | Valid login | Enter correct username/password | Redirect to dashboard | ✅ Pass (2026-11-28) |
+| TC02 | Invalid login | Enter wrong password | Error message, stay on login | ✅ Pass (2026-11-28) |
+| TC03 | Protected page | Open `admin/dashboard.php` without login | Redirect to login | ✅ Pass (2026-11-28) |
+| TC04 | Add news | Fill form with title, body, image | News saved, shows on site | ✅ Pass (2026-11-28) |
+| TC05 | Add news empty | Submit with empty title | Validation error | ✅ Pass (2026-11-28) |
+| TC06 | Invalid image | Upload `.exe` or `.pdf` as image | Upload rejected | ✅ Pass (2026-11-28) |
+| TC07 | Edit staff | Change staff title | Updated on Staff page | ✅ Pass (2026-11-28) |
+| TC08 | Delete event | Delete an event | Removed from list and site | ✅ Pass (2026-11-28) |
+| TC09 | Contact form | Submit valid message | Success message; appears in admin Messages | ✅ Pass (2026-11-28) |
+| TC10 | Contact invalid email | Enter `abc` as email | Validation error | ✅ Pass (2026-11-28) |
+| TC11 | SQL injection | Enter `' OR 1=1 --` in login | Login fails | ✅ Pass (2026-11-28) |
+| TC12 | XSS | Submit `<script>alert(1)</script>` in contact form | Shown as text, no alert | ✅ Pass (2026-11-28) |
+| TC13 | Mobile view | Open site at 375px width | Layout adapts, menu collapses | ⏳ Markup OK — needs manual check at 375px |
+| TC14 | Broken links | Click every nav link | All pages load, no 404 | ✅ Pass (2026-11-28) |
+| TC15 | Logout | Click logout, press Back | Cannot access admin pages | ✅ Pass (2026-11-28) |
 
 ---
 
