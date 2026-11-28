@@ -397,6 +397,59 @@ button:focus-visible {
     visibility: visible;
 }
 
+/* ---------- 11b. Inner pages (banner, info cards, staff) ---------- */
+
+/* Title banner at the top of every page except Home */
+.page-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #ffffff;
+    padding: 2.5rem 0;
+}
+
+.page-banner h1 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.page-banner .breadcrumb {
+    --bs-breadcrumb-divider-color: #dfe6f3;
+    --bs-breadcrumb-item-active-color: var(--accent);
+    font-size: 0.85rem;
+}
+
+.page-banner .breadcrumb a {
+    color: #dfe6f3;
+    text-decoration: none;
+}
+
+.page-banner .breadcrumb a:hover {
+    color: var(--accent);
+}
+
+/* Mission / vision cards: gold bar on the left */
+.info-card {
+    border-left: 4px solid var(--accent);
+}
+
+/* Staff cards: round photo or initial */
+.staff-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.staff-initial {
+    background-color: rgba(11, 61, 145, 0.1);
+    color: var(--primary);
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
 /* ---------- 12. Bigger screens ---------- */
 
 /* Tablets (768px and up) */
@@ -423,6 +476,14 @@ button:focus-visible {
 
     .brand-sub {
         max-width: none;
+    }
+
+    .page-banner {
+        padding: 3.5rem 0;
+    }
+
+    .page-banner h1 {
+        font-size: 2.2rem;
     }
 }
 
