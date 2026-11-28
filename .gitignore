@@ -1,0 +1,9 @@
+# User-uploaded images: keep the folder, ignore its contents
+uploads/*
+!uploads/.gitkeep
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
