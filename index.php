@@ -14,9 +14,9 @@ $departments = $pdo->query(
     'SELECT name, slug, description FROM departments ORDER BY name LIMIT 6'
 )->fetchAll();
 
-// Latest 3 news articles
+// Latest 3 news articles (future-dated = scheduled, not shown yet)
 $news = $pdo->query(
-    'SELECT id, title, body, image, published_at FROM news ORDER BY published_at DESC LIMIT 3'
+    'SELECT id, title, body, image, published_at FROM news WHERE published_at <= NOW() ORDER BY published_at DESC LIMIT 3'
 )->fetchAll();
 
 // Next 3 upcoming events (event date is now or later)
@@ -28,7 +28,7 @@ $events = $pdo->query(
 $stats = [
     'Departments'    => $pdo->query('SELECT COUNT(*) FROM departments')->fetchColumn(),
     'Staff Members'  => $pdo->query('SELECT COUNT(*) FROM staff')->fetchColumn(),
-    'News Articles'  => $pdo->query('SELECT COUNT(*) FROM news')->fetchColumn(),
+    'News Articles'  => $pdo->query('SELECT COUNT(*) FROM news WHERE published_at <= NOW()')->fetchColumn(),
     'Upcoming Events'=> $pdo->query('SELECT COUNT(*) FROM events WHERE event_date >= NOW()')->fetchColumn(),
 ];
 

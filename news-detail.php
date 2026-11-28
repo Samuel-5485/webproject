@@ -8,7 +8,8 @@ require_once 'includes/functions.php';
 // (int) turns anything that is not a number into 0, which matches no article.
 $id = (int)($_GET['id'] ?? 0);
 
-$stmt = $pdo->prepare('SELECT * FROM news WHERE id = ?');
+// Scheduled articles (future publish date) are treated as not found.
+$stmt = $pdo->prepare('SELECT * FROM news WHERE id = ? AND published_at <= NOW()');
 $stmt->execute([$id]);
 $article = $stmt->fetch();
 
@@ -32,7 +33,7 @@ if (!$article) {
 
 // A few other recent articles for the sidebar
 $stmt = $pdo->prepare(
-    'SELECT id, title, published_at FROM news WHERE id <> ? ORDER BY published_at DESC LIMIT 4'
+    'SELECT id, title, published_at FROM news WHERE id <> ? AND published_at <= NOW() ORDER BY published_at DESC LIMIT 4'
 );
 $stmt->execute([$article['id']]);
 $recent = $stmt->fetchAll();

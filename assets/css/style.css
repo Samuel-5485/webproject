@@ -514,6 +514,26 @@ button:focus-visible {
     border-top: 4px solid var(--accent);
 }
 
+/* Small image previews in admin tables and forms */
+.admin-thumb {
+    display: inline-block;
+    width: 64px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.admin-thumb-empty {
+    background-color: #e3eaf6;
+}
+
+.admin-thumb-lg {
+    width: 160px;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
 .admin-footer {
     color: var(--muted);
     font-size: 0.8rem;

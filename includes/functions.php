@@ -85,6 +85,56 @@ function csrf_check() {
 }
 
 /**
+ * True when a form was sent but PHP threw the data away because it was
+ * bigger than post_max_size in php.ini (e.g. a very large image).
+ * In that case $_POST and $_FILES are empty, so without this check the
+ * user would only see a confusing "session expired" error.
+ */
+function post_too_large() {
+    return $_SERVER['REQUEST_METHOD'] === 'POST'
+        && empty($_POST) && empty($_FILES)
+        && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+}
+
+/**
+ * Convert the value of an <input type="datetime-local"> ("2026-12-01T14:30")
+ * into MySQL format ("2026-12-01 14:30:00"). Returns null if it is not valid.
+ */
+function parse_datetime_local($value) {
+    if (!is_string($value)) {
+        return null;
+    }
+    $date = DateTime::createFromFormat('!Y-m-d\TH:i', $value);
+    // Reject dates PHP "fixes" silently, like Feb 31 -> Mar 3.
+    if (!$date || $date->format('Y-m-d\TH:i') !== $value) {
+        return null;
+    }
+    return $date->format('Y-m-d H:i:s');
+}
+
+/**
+ * The opposite: MySQL datetime -> value for <input type="datetime-local">.
+ */
+function to_datetime_local($mysqlDate) {
+    return $mysqlDate ? date('Y-m-d\TH:i', strtotime($mysqlDate)) : '';
+}
+
+/**
+ * Delete an uploaded image from the uploads folder (e.g. when a news item
+ * is deleted or gets a new image). Only deletes names made by upload_image()
+ * (16 hex characters + extension), so a bad value can never delete other files.
+ */
+function delete_upload($fileName, $folder = 'uploads/') {
+    if (!is_string($fileName) || !preg_match('/^[a-f0-9]{16}\.(jpg|png|webp)$/', $fileName)) {
+        return;
+    }
+    $path = __DIR__ . '/../' . $folder . $fileName;
+    if (is_file($path)) {
+        unlink($path);
+    }
+}
+
+/**
  * Shorten a long text (e.g. a news body) for cards and lists.
  * Returns plain text; still print it with e().
  */

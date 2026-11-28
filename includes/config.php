@@ -6,14 +6,15 @@
  */
 
 // Database settings (XAMPP default: user "root" with an empty password)
-define('DB_HOST', 'localhost');
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3307'); // XAMPP MariaDB runs on 3307 here (Ubuntu's own MySQL uses 3306)
 define('DB_NAME', 'hhsiee_db');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
 // Site settings
 define('SITE_NAME', 'Hachalu Hundessa School of Informatics and Electrical Engineering');
-define('BASE_URL', 'http://localhost:8000/'); // must end with a slash
+define('BASE_URL', 'http://localhost:8001/'); // must end with a slash
 
 // Contact details shown in the top bar, footer and contact strip.
 // TODO: replace with real school info (get these from the school office).

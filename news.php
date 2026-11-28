@@ -13,12 +13,13 @@ $q = trim($_GET['q'] ?? '');
 $page = max(1, (int)($_GET['page'] ?? 1));
 
 // Build the WHERE part. The search word is ALWAYS sent as a parameter.
-$where = '';
+// Articles with a future publish date are scheduled and not shown yet.
+$where = 'WHERE published_at <= NOW()';
 $params = [];
 if ($q !== '') {
     // Escape % and _ so they are searched literally, not used as wildcards.
     $like = '%' . addcslashes($q, '%_\\') . '%';
-    $where = 'WHERE title LIKE ? OR body LIKE ?';
+    $where .= ' AND (title LIKE ? OR body LIKE ?)';
     $params = [$like, $like];
 }
 
