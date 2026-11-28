@@ -450,6 +450,40 @@ button:focus-visible {
     font-weight: 700;
 }
 
+/* ---------- 11c. News, events, contact ---------- */
+
+/* Pagination in school colors */
+.pagination {
+    --bs-pagination-color: var(--primary);
+    --bs-pagination-hover-color: var(--primary-dark);
+    --bs-pagination-active-bg: var(--primary);
+    --bs-pagination-active-border-color: var(--primary);
+}
+
+.article-body {
+    font-size: 1.02rem;
+}
+
+/* Year under the month in the event date box (events page) */
+.event-date .year {
+    display: block;
+    font-size: 0.7rem;
+    color: #dfe6f3;
+}
+
+/* Past events: grey date box so upcoming ones stand out */
+.event-past .event-date {
+    background-color: var(--muted);
+}
+
+.event-past .event-date .month {
+    color: #ffffff;
+}
+
+.contact-details li {
+    margin-bottom: 1rem;
+}
+
 /* ---------- 12. Bigger screens ---------- */
 
 /* Tablets (768px and up) */

@@ -21,6 +21,32 @@ function redirect($url) {
 }
 
 /**
+ * CSRF protection for forms.
+ * A random token is kept in the session and put in every form as a hidden
+ * field. On submit we check that the two match, so other websites cannot
+ * send forms in the visitor's name. session_start() must be called first.
+ *
+ *     <?= csrf_field() ?>                       (inside the <form>)
+ *     if (!csrf_check()) { $errors[] = '...'; } (when handling POST)
+ */
+function csrf_token() {
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function csrf_field() {
+    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+}
+
+function csrf_check() {
+    $sent = $_POST['csrf_token'] ?? '';
+    return is_string($sent) && !empty($_SESSION['csrf_token'])
+        && hash_equals($_SESSION['csrf_token'], $sent);
+}
+
+/**
  * Shorten a long text (e.g. a news body) for cards and lists.
  * Returns plain text; still print it with e().
  */
