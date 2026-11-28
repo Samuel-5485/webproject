@@ -484,6 +484,44 @@ button:focus-visible {
     margin-bottom: 1rem;
 }
 
+/* ---------- 11d. Admin panel ---------- */
+.admin-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.admin-main {
+    flex: 1;   /* pushes the footer to the bottom on short pages */
+}
+
+.admin-navbar {
+    background-color: var(--primary);
+}
+
+.admin-navbar .nav-link.active {
+    color: var(--accent);
+}
+
+.admin-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.admin-stat {
+    border-top: 4px solid var(--accent);
+}
+
+.admin-footer {
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 1rem 0;
+    border-top: 1px solid #e3e7ee;
+    background-color: #ffffff;
+}
+
 /* ---------- 12. Bigger screens ---------- */
 
 /* Tablets (768px and up) */

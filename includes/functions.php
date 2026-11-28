@@ -21,6 +21,44 @@ function redirect($url) {
 }
 
 /**
+ * Start the session with safer cookie settings. Use this instead of
+ * calling session_start() directly. Safe to call more than once.
+ *  - httponly: JavaScript cannot read the session cookie (helps against XSS)
+ *  - samesite=Lax: the cookie is not sent with forms posted from other sites
+ *  - secure: only over HTTPS (turned on automatically when the site uses HTTPS)
+ */
+function start_session() {
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+    session_set_cookie_params([
+        'lifetime' => 0,               // until the browser is closed
+        'path'     => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    ]);
+    ini_set('session.use_strict_mode', 1);   // ignore made-up session ids
+    session_start();
+}
+
+/**
+ * One-time messages ("flash"), shown once on the next page and then removed.
+ *     set_flash('success', 'News saved.');  redirect('index.php');
+ * The admin header prints them automatically.
+ * $type is a Bootstrap alert color: success, danger, warning, info.
+ */
+function set_flash($type, $message) {
+    $_SESSION['flash'][] = ['type' => $type, 'message' => $message];
+}
+
+function get_flashes() {
+    $flashes = $_SESSION['flash'] ?? [];
+    unset($_SESSION['flash']);
+    return $flashes;
+}
+
+/**
  * CSRF protection for forms.
  * A random token is kept in the session and put in every form as a hidden
  * field. On submit we check that the two match, so other websites cannot

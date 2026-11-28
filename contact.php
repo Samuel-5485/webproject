@@ -6,9 +6,9 @@
  * Flow (Post/Redirect/Get): after a successful send we redirect back to
  * this page, so pressing Refresh does not send the message twice.
  */
-session_start();   // needed for the CSRF token and the "sent" message
 require_once 'includes/db.php';
 require_once 'includes/functions.php';
+start_session();   // needed for the CSRF token and the "sent" message
 
 // Maximum lengths (same as the database columns; message is our own limit)
 const MAX_NAME = 100;

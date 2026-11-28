@@ -13,7 +13,7 @@ define('DB_PASS', '');
 
 // Site settings
 define('SITE_NAME', 'Hachalu Hundessa School of Informatics and Electrical Engineering');
-define('BASE_URL', 'http://localhost/hhsiee-website/'); // must end with a slash
+define('BASE_URL', 'http://localhost:8000/'); // must end with a slash
 
 // Contact details shown in the top bar, footer and contact strip.
 // TODO: replace with real school info (get these from the school office).
